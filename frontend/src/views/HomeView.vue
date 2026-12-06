@@ -113,6 +113,8 @@
     v-else
     class="relative min-h-screen overflow-x-clip bg-gray-50 text-gray-900 dark:bg-dark-950 dark:text-dark-100"
   >
+    <!-- Dark underlay for the hero band (covered by the solid content zone) -->
+    <div class="pointer-events-none absolute inset-0 bg-dark-950"></div>
     <!-- Terrain backdrop (shows through the hero) -->
     <TerrainBackdrop />
     <!-- Scrim for hero legibility -->
