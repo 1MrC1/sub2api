@@ -15,6 +15,9 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 const CORAL = new THREE.Color(0xff6b4a)
 const SAND = new THREE.Color(0xffd8a8)
 const DEEP = new THREE.Color(0x0b0605)
+const LIGHT_CORAL = new THREE.Color(0xd94828)
+const LIGHT_SAND = new THREE.Color(0xa3331a)
+const LIGHT_DEEP = new THREE.Color(0xd9c6b8)
 
 // Ashima 3D simplex noise, condensed.
 const SNOISE = /* glsl */ `
@@ -70,6 +73,15 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }`
 
+const SKY_FRAGMENT_LIGHT = /* glsl */ `
+uniform vec3 uCoral;
+varying vec2 vUv;
+void main() {
+  vec3 col = mix(vec3(0.937, 0.882, 0.835), vec3(0.984, 0.969, 0.957), vUv.y);
+  col += uCoral * exp(-abs(vUv.y - 0.28) * 5.0) * 0.05;
+  gl_FragColor = vec4(col, 1.0);
+}`
+
 const TERRAIN_VERTEX = /* glsl */ `
 uniform vec2 uOffset;
 varying float vH;
@@ -101,7 +113,22 @@ void main() {
   gl_FragColor = vec4(col * (0.25 + fog * 0.75), fog * 0.9);
 }`
 
-function mount(host: HTMLElement): (() => void) | null {
+const TERRAIN_FRAGMENT_LIGHT = /* glsl */ `
+uniform vec3 uCoral;
+uniform vec3 uSand;
+uniform vec3 uDeep;
+varying float vH;
+varying float vDist;
+void main() {
+  vec3 bg = vec3(0.984, 0.969, 0.957);
+  vec3 col = mix(uDeep, uCoral, clamp(vH / 3.0, 0.0, 1.0));
+  col = mix(col, uSand, smoothstep(2.6, 4.4, vH));
+  float fog = exp(-vDist * 0.02);
+  col = mix(bg, col, 0.25 + fog * 0.75);
+  gl_FragColor = vec4(col, 0.15 + fog * 0.8);
+}`
+
+function mount(host: HTMLElement, light: boolean): (() => void) | null {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 
   let renderer: THREE.WebGLRenderer
@@ -118,7 +145,7 @@ function mount(host: HTMLElement): (() => void) | null {
   const mobile = matchMedia('(max-width: 700px)').matches
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))
   renderer.setClearColor(0x000000, 0)
-  renderer.toneMapping = THREE.ACESFilmicToneMapping
+  renderer.toneMapping = light ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.0
   host.appendChild(renderer.domElement)
 
@@ -134,7 +161,7 @@ function mount(host: HTMLElement): (() => void) | null {
     new THREE.PlaneGeometry(320, 160),
     new THREE.ShaderMaterial({
       vertexShader: SKY_VERTEX,
-      fragmentShader: SKY_FRAGMENT,
+      fragmentShader: light ? SKY_FRAGMENT_LIGHT : SKY_FRAGMENT,
       uniforms: skyUniforms,
       depthWrite: false,
       depthTest: false
@@ -147,20 +174,20 @@ function mount(host: HTMLElement): (() => void) | null {
   const seg = mobile ? 70 : 130
   const terrainUniforms = {
     uOffset: { value: new THREE.Vector2(0, 0) },
-    uCoral: { value: CORAL },
-    uSand: { value: SAND },
-    uDeep: { value: DEEP }
+    uCoral: { value: light ? LIGHT_CORAL : CORAL },
+    uSand: { value: light ? LIGHT_SAND : SAND },
+    uDeep: { value: light ? LIGHT_DEEP : DEEP }
   }
   const terrain = new THREE.Mesh(
     new THREE.PlaneGeometry(120, 160, seg, seg),
     new THREE.ShaderMaterial({
       vertexShader: TERRAIN_VERTEX,
-      fragmentShader: TERRAIN_FRAGMENT,
+      fragmentShader: light ? TERRAIN_FRAGMENT_LIGHT : TERRAIN_FRAGMENT,
       uniforms: terrainUniforms,
       wireframe: true,
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending
+      blending: light ? THREE.NormalBlending : THREE.AdditiveBlending
     })
   )
   terrain.rotation.x = -Math.PI / 2
@@ -176,7 +203,7 @@ function mount(host: HTMLElement): (() => void) | null {
   } catch {
     softwareGL = false
   }
-  const useBloom = !mobile && !reduced.matches && !softwareGL
+  const useBloom = !light && !mobile && !reduced.matches && !softwareGL
   let composer: EffectComposer | null = null
   if (useBloom) {
     composer = new EffectComposer(renderer)
@@ -305,12 +332,28 @@ function mount(host: HTMLElement): (() => void) | null {
 const hostEl = ref<HTMLElement | null>(null)
 const stickyEl = ref<HTMLElement | null>(null)
 let dispose: (() => void) | null = null
+let themeObserver: MutationObserver | null = null
+let light = !document.documentElement.classList.contains('dark')
 
 onMounted(() => {
-  if (stickyEl.value) dispose = mount(stickyEl.value)
+  if (stickyEl.value) dispose = mount(stickyEl.value, light)
+  themeObserver = new MutationObserver(() => {
+    const next = !document.documentElement.classList.contains('dark')
+    if (next !== light) {
+      light = next
+      dispose?.()
+      dispose = stickyEl.value ? mount(stickyEl.value, light) : null
+    }
+  })
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class']
+  })
 })
 
 onBeforeUnmount(() => {
+  themeObserver?.disconnect()
+  themeObserver = null
   dispose?.()
   dispose = null
 })
