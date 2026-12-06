@@ -147,17 +147,17 @@
           <a
             href="#platform"
             class="transition-colors hover:text-gray-900 dark:hover:text-white"
-            >Platform</a
+            >{{ t("home.landing.nav.platform") }}</a
           >
           <a
             href="#flow"
             class="transition-colors hover:text-gray-900 dark:hover:text-white"
-            >Flow</a
+            >{{ t("home.landing.nav.flow") }}</a
           >
           <a
             href="#faq"
             class="transition-colors hover:text-gray-900 dark:hover:text-white"
-            >FAQ</a
+            >{{ t("home.landing.nav.faq") }}</a
           >
         </div>
         <div class="flex items-center gap-2">
@@ -191,22 +191,21 @@
           <span
             class="inline-block h-2 w-2 animate-pulse rounded-full bg-primary-500"
           ></span>
-          {{ siteName.toUpperCase() }} — AI GATEWAY
+          {{ t("home.landing.hero.eyebrow", { site: siteName.toUpperCase() }) }}
         </p>
         <h1
           class="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
         >
-          YOUR AI STACK.<br />
+          {{ t("home.landing.hero.titleA") }}<br />
           <span
             class="bg-gradient-to-r from-primary-500 to-primary-200 bg-clip-text text-transparent"
-            >ONE LANDSCAPE.</span
+            >{{ t("home.landing.hero.titleB") }}</span
           >
         </h1>
         <p
           class="mt-6 max-w-xl text-base text-gray-600 sm:text-lg dark:text-dark-100"
         >
-          Provider accounts, API keys, routing and usage — one landscape of
-          accounts, keys and usage, in a single workspace.
+          {{ t("home.landing.hero.subtitle") }}
         </p>
         <div class="mt-10 flex flex-wrap items-center gap-4">
           <router-link
@@ -219,7 +218,8 @@
             <span aria-hidden="true">→</span>
           </router-link>
           <a href="#flow" class="btn btn-ghost btn-lg">
-            How it flows <span aria-hidden="true">↓</span>
+            {{ t("home.landing.hero.howItFlows") }}
+            <span aria-hidden="true">↓</span>
           </a>
         </div>
       </section>
@@ -238,16 +238,17 @@
           class="marquee-track font-mono text-xs uppercase tracking-[0.3em] text-gray-400 dark:text-dark-500"
         >
           <span v-for="i in 2" :key="i" class="shrink-0"
-            >Connections ✳ API keys ✳ Routing ✳ Usage ✳ One workspace
-            ✳&nbsp;</span
+            >{{ t("home.landing.marquee") }}&nbsp;</span
           >
         </div>
       </div>
 
       <!-- Platform rows -->
       <section id="platform" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
-        <p class="section-label">01 — WHAT {{ siteName.toUpperCase() }} DOES</p>
-        <h2 class="section-title">The essentials, in one place.</h2>
+        <p class="section-label">
+          {{ t("home.landing.platform.label", { site: siteName.toUpperCase() }) }}
+        </p>
+        <h2 class="section-title">{{ t("home.landing.platform.title") }}</h2>
         <div
           class="mt-12 divide-y divide-gray-200 border-y border-gray-200 dark:divide-dark-800 dark:border-dark-800 dark:bg-dark-950/70 dark:backdrop-blur-md"
         >
@@ -278,8 +279,8 @@
 
       <!-- Flow -->
       <section id="flow" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
-        <p class="section-label">02 — HOW IT FLOWS</p>
-        <h2 class="section-title">Three steps. Then it’s yours.</h2>
+        <p class="section-label">{{ t("home.landing.flow.label") }}</p>
+        <h2 class="section-title">{{ t("home.landing.flow.title") }}</h2>
         <div class="mt-12 grid gap-6 md:grid-cols-3">
           <div v-for="step in steps" :key="step.no" class="card p-6">
             <span
@@ -301,7 +302,7 @@
             <p
               class="font-mono text-xs tracking-[0.24em] text-gray-400 dark:text-dark-500"
             >
-              GATEWAY HOST
+              {{ t("home.landing.flow.gatewayHost") }}
             </p>
             <code
               class="mt-1 block font-mono text-lg text-primary-600 dark:text-primary-400"
@@ -309,15 +310,19 @@
             >
           </div>
           <button class="btn btn-secondary" @click="copyHost">
-            {{ copied ? "Copied ✓" : "Copy" }}
+            {{
+              copied
+                ? t("home.landing.flow.copied")
+                : t("home.landing.flow.copy")
+            }}
           </button>
         </div>
       </section>
 
       <!-- FAQ -->
       <section id="faq" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
-        <p class="section-label">03 — GOOD TO KNOW</p>
-        <h2 class="section-title">A few details.</h2>
+        <p class="section-label">{{ t("home.landing.faq.label") }}</p>
+        <h2 class="section-title">{{ t("home.landing.faq.title") }}</h2>
         <div class="mt-12 space-y-3">
           <details v-for="f in faqs" :key="f.q" class="card group p-5">
             <summary
@@ -339,14 +344,14 @@
 
       <!-- CTA -->
       <section class="cta-copy mx-auto max-w-6xl px-6 py-28 text-center">
-        <p class="section-label">THE NEXT THING STARTS HERE</p>
+        <p class="section-label">{{ t("home.landing.cta.label") }}</p>
         <h2
           class="font-display text-3xl font-extrabold tracking-tight sm:text-5xl"
         >
-          Make room for<br />
+          {{ t("home.landing.cta.titleA") }}<br />
           <span
             class="bg-gradient-to-r from-primary-500 to-primary-200 bg-clip-text text-transparent"
-            >what’s next.</span
+            >{{ t("home.landing.cta.titleB") }}</span
           >
         </h2>
         <router-link
@@ -368,17 +373,17 @@
         class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 text-sm text-gray-400 dark:text-dark-500"
       >
         <span>© {{ currentYear }} {{ siteName }}</span>
-        <span>Powered by Sub2API</span>
+        <span>{{ t("home.landing.footer.powered") }}</span>
         <div class="flex items-center gap-5">
           <a
             href="#platform"
             class="transition-colors hover:text-gray-700 dark:hover:text-dark-300"
-            >Platform</a
+            >{{ t("home.landing.nav.platform") }}</a
           >
           <a
             href="#flow"
             class="transition-colors hover:text-gray-700 dark:hover:text-dark-300"
-            >Flow</a
+            >{{ t("home.landing.nav.flow") }}</a
           >
           <a
             v-if="docUrl"
@@ -475,58 +480,46 @@ const dashboardPath = computed(() =>
 const currentYear = computed(() => new Date().getFullYear());
 
 // Landing content (l.ml design)
-const rows = [
+const rows = computed(() => [
   {
     no: "01",
-    title: "Connections",
-    text: "Bring supported upstream AI accounts into one gateway. Your applications connect to the gateway — the gateway connects to them.",
+    title: t("home.landing.rows.r1.title"),
+    text: t("home.landing.rows.r1.text"),
   },
   {
     no: "02",
-    title: "API access",
-    text: "Create platform API keys in the console and manage how your tools reach configured services.",
+    title: t("home.landing.rows.r2.title"),
+    text: t("home.landing.rows.r2.text"),
   },
   {
     no: "03",
-    title: "Usage",
-    text: "Follow requests, tokens and costs from the dashboard. The details, without the digging.",
+    title: t("home.landing.rows.r3.title"),
+    text: t("home.landing.rows.r3.text"),
   },
-];
-const steps = [
+]);
+const steps = computed(() => [
   {
     no: "1",
-    title: "Connect a provider",
-    text: "An administrator adds a supported upstream account in the console.",
+    title: t("home.landing.steps.s1.title"),
+    text: t("home.landing.steps.s1.text"),
   },
   {
     no: "2",
-    title: "Mint a key",
-    text: "Create a platform API key for the applications you're building.",
+    title: t("home.landing.steps.s2.title"),
+    text: t("home.landing.steps.s2.text"),
   },
   {
     no: "3",
-    title: "Build",
-    text: "Point your tools at the gateway and follow usage as you go.",
+    title: t("home.landing.steps.s3.title"),
+    text: t("home.landing.steps.s3.text"),
   },
-];
-const faqs = [
-  {
-    q: "What is Sub2API?",
-    a: "Sub2API is the front door to your AI stack — a gateway workspace for managing provider accounts, platform API keys, request routing and usage.",
-  },
-  {
-    q: "Where do I sign in?",
-    a: "Use the login button above. Accounts, keys and usage live in the console behind the sign-in.",
-  },
-  {
-    q: "Which models can I use?",
-    a: "Model availability depends on the upstream accounts and routing configured by the administrator. An upstream account must be connected before requests can be sent.",
-  },
-  {
-    q: "Is this page the console?",
-    a: "No — this page introduces the platform. The console is one click away, behind the login.",
-  },
-];
+]);
+const faqs = computed(() => [
+  { q: t("home.landing.faqs.f1.q"), a: t("home.landing.faqs.f1.a") },
+  { q: t("home.landing.faqs.f2.q"), a: t("home.landing.faqs.f2.a") },
+  { q: t("home.landing.faqs.f3.q"), a: t("home.landing.faqs.f3.a") },
+  { q: t("home.landing.faqs.f4.q"), a: t("home.landing.faqs.f4.a") },
+]);
 const gatewayHost = window.location.origin;
 const copied = ref(false);
 async function copyHost() {

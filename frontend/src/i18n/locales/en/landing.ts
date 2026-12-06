@@ -111,6 +111,91 @@ export default {
     },
     footer: {
       allRightsReserved: 'All rights reserved.'
+    },
+    // l.ml landing (v17 design)
+    landing: {
+      nav: {
+        platform: 'Platform',
+        flow: 'Flow',
+        faq: 'FAQ'
+      },
+      hero: {
+        eyebrow: '{site} — AI GATEWAY',
+        titleA: 'YOUR AI STACK.',
+        titleB: 'ONE LANDSCAPE.',
+        subtitle: 'Provider accounts, API keys, routing and usage — one landscape of accounts, keys and usage, in a single workspace.',
+        howItFlows: 'How it flows'
+      },
+      marquee: 'Connections ✳ API keys ✳ Routing ✳ Usage ✳ One workspace ✳ ',
+      platform: {
+        label: '01 — WHAT {site} DOES',
+        title: 'The essentials, in one place.'
+      },
+      rows: {
+        r1: {
+          title: 'Connections',
+          text: 'Bring supported upstream AI accounts into one gateway. Your applications connect to the gateway — the gateway connects to them.'
+        },
+        r2: {
+          title: 'API access',
+          text: 'Create platform API keys in the console and manage how your tools reach configured services.'
+        },
+        r3: {
+          title: 'Usage',
+          text: 'Follow requests, tokens and costs from the dashboard. The details, without the digging.'
+        }
+      },
+      flow: {
+        label: '02 — HOW IT FLOWS',
+        title: 'Three steps. Then it’s yours.',
+        gatewayHost: 'GATEWAY HOST',
+        copy: 'Copy',
+        copied: 'Copied ✓'
+      },
+      steps: {
+        s1: {
+          title: 'Connect a provider',
+          text: 'An administrator adds a supported upstream account in the console.'
+        },
+        s2: {
+          title: 'Mint a key',
+          text: "Create a platform API key for the applications you're building."
+        },
+        s3: {
+          title: 'Build',
+          text: 'Point your tools at the gateway and follow usage as you go.'
+        }
+      },
+      faq: {
+        label: '03 — GOOD TO KNOW',
+        title: 'A few details.'
+      },
+      faqs: {
+        f1: {
+          q: 'What is Sub2API?',
+          a: 'Sub2API is the front door to your AI stack — a gateway workspace for managing provider accounts, platform API keys, request routing and usage.'
+        },
+        f2: {
+          q: 'Where do I sign in?',
+          a: 'Use the login button above. Accounts, keys and usage live in the console behind the sign-in.'
+        },
+        f3: {
+          q: 'Which models can I use?',
+          a: 'Model availability depends on the upstream accounts and routing configured by the administrator. An upstream account must be connected before requests can be sent.'
+        },
+        f4: {
+          q: 'Is this page the console?',
+          a: 'No — this page introduces the platform. The console is one click away, behind the login.'
+        }
+      },
+      cta: {
+        label: 'THE NEXT THING STARTS HERE',
+        titleA: 'Make room for',
+        titleB: 'what’s next.'
+      },
+      footer: {
+        powered: 'Powered by Sub2API'
+      }
     }
   },
 
