@@ -369,7 +369,6 @@
         class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 text-sm text-gray-400 dark:text-dark-500"
       >
         <span>© {{ currentYear }} {{ siteName }}</span>
-        <span>{{ t("home.landing.footer.powered") }}</span>
         <div class="flex items-center gap-5">
           <a
             href="#platform"

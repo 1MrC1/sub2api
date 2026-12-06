@@ -172,8 +172,8 @@ export default {
       },
       faqs: {
         f1: {
-          q: 'What is l.ml?',
-          a: 'l.ml is the front door to your AI stack — a gateway workspace for managing provider accounts, platform API keys, request routing and usage.'
+          q: 'What is L.ML?',
+          a: 'L.ML is the front door to your AI stack — a gateway workspace for managing provider accounts, platform API keys, request routing and usage.'
         },
         f2: {
           q: 'Where do I sign in?',
@@ -192,9 +192,6 @@ export default {
         label: 'THE NEXT THING STARTS HERE',
         titleA: 'Make room for',
         titleB: 'what’s next.'
-      },
-      footer: {
-        powered: 'Powered by l.ml'
       }
     }
   },
