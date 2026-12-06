@@ -117,7 +117,7 @@
     <TerrainBackdrop />
     <!-- Scrim for hero legibility -->
     <div
-      class="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[85vh] bg-gradient-to-b from-gray-50/85 via-gray-50/40 to-transparent dark:from-dark-950/85 dark:via-dark-950/55"
+      class="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[85vh] bg-gradient-to-b from-gray-50/90 via-gray-50/65 to-transparent dark:from-dark-950/85 dark:via-dark-950/55"
     ></div>
 
     <!-- Header -->
@@ -783,6 +783,14 @@ onMounted(() => {
   }
 }
 /* l.ml landing: readability over the terrain */
+.hero-copy h1 {
+  filter: drop-shadow(0 4px 18px rgba(250, 247, 245, 0.85));
+}
+.hero-copy p {
+  text-shadow:
+    0 1px 12px rgba(250, 247, 245, 0.95),
+    0 0 4px rgba(250, 247, 245, 0.85);
+}
 :global(.dark) .hero-copy h1 {
   filter: drop-shadow(0 6px 26px rgba(11, 6, 5, 0.9));
 }
