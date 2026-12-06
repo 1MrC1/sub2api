@@ -108,14 +108,14 @@
     </footer>
   </div>
 
-  <!-- Default Home Page (l.ml design) -->
+  <!-- Default Home Page (l.ml design) — always dark so the terrain shows -->
   <div
     v-else
-    class="relative min-h-screen overflow-x-clip bg-gray-50 text-gray-900 dark:bg-dark-950 dark:text-dark-100"
+    class="dark relative min-h-screen overflow-x-clip bg-gray-50 text-gray-900 dark:bg-dark-950 dark:text-dark-100"
   >
-    <!-- Terrain backdrop (dark mode) -->
-    <TerrainBackdrop class="hidden dark:block" />
-    <!-- Light-mode wash -->
+    <!-- Terrain backdrop -->
+    <TerrainBackdrop />
+    <!-- Light-mode wash (unused: landing is always dark) -->
     <div
       class="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary-50 via-gray-50 to-primary-100/50 dark:hidden"
     ></div>
