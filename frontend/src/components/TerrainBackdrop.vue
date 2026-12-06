@@ -1,5 +1,5 @@
 <template>
-  <div ref="hostEl" class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+  <div ref="hostEl" class="pointer-events-none absolute inset-0" aria-hidden="true">
     <div ref="stickyEl" class="sticky top-0 h-screen w-full"></div>
   </div>
 </template>
