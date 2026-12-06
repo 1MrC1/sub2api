@@ -172,8 +172,8 @@ export default {
       },
       faqs: {
         f1: {
-          q: 'What is Sub2API?',
-          a: 'Sub2API is the front door to your AI stack — a gateway workspace for managing provider accounts, platform API keys, request routing and usage.'
+          q: 'What is l.ml?',
+          a: 'l.ml is the front door to your AI stack — a gateway workspace for managing provider accounts, platform API keys, request routing and usage.'
         },
         f2: {
           q: 'Where do I sign in?',
@@ -194,7 +194,7 @@ export default {
         titleB: 'what’s next.'
       },
       footer: {
-        powered: 'Powered by Sub2API'
+        powered: 'Powered by l.ml'
       }
     }
   },

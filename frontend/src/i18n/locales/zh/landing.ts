@@ -172,8 +172,8 @@ export default {
       },
       faqs: {
         f1: {
-          q: 'Sub2API 是什么？',
-          a: 'Sub2API 是你 AI 技术栈的大门——一个用于管理提供商账号、平台 API 密钥、请求路由与用量的网关工作区。'
+          q: 'l.ml 是什么？',
+          a: 'l.ml 是你 AI 技术栈的大门——一个用于管理提供商账号、平台 API 密钥、请求路由与用量的网关工作区。'
         },
         f2: {
           q: '我在哪里登录？',
@@ -194,7 +194,7 @@ export default {
         titleB: '迎接新篇章。'
       },
       footer: {
-        powered: '由 Sub2API 驱动'
+        powered: '由 l.ml 驱动'
       }
     }
   },
