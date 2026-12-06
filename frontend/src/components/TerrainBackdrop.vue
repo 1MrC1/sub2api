@@ -1,5 +1,7 @@
 <template>
-  <div ref="hostEl" class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true"></div>
+  <div ref="hostEl" class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div ref="stickyEl" class="sticky top-0 h-screen w-full"></div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -185,6 +187,7 @@ function mount(host: HTMLElement): (() => void) | null {
 
   let pointerX = 0
   let pointerY = 0
+  let progress = 0
   let paused = reduced.matches
   let frame = 0
   let previous = 0
@@ -200,8 +203,11 @@ function mount(host: HTMLElement): (() => void) | null {
   }
 
   const applyFrame = () => {
+    const p = progress
+    camera.position.z = 10 - p * 2.2
+    camera.position.y = 1.4 - p * 1.0
     camera.position.x = pointerX * 1.6
-    camera.lookAt(pointerX * 2.2, -0.5 - pointerY * 0.5, -30)
+    camera.lookAt(pointerX * 2.2, -0.5 - pointerY * 0.5 - p * 0.8, -30)
     terrain.position.x = -pointerX * 0.8
   }
 
@@ -226,6 +232,22 @@ function mount(host: HTMLElement): (() => void) | null {
   }
   addEventListener('pointermove', onPointerMove, { passive: true })
 
+  // Scroll: the flight speeds up and the camera dives toward the ridgelines.
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight
+    const next = max > 0 ? THREE.MathUtils.smoothstep(scrollY / max, 0, 0.55) : 0
+    if (Math.abs(next - progress) > 0.001) {
+      progress = next
+      dirty = true
+      if (paused) {
+        applyFrame()
+        draw()
+      }
+    }
+  }
+  addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+
   const onReducedChange = (e: MediaQueryListEvent) => {
     paused = e.matches
     if (paused) pointerX = pointerY = 0
@@ -248,7 +270,7 @@ function mount(host: HTMLElement): (() => void) | null {
     if (!paused) {
       elapsed += 0.016
       skyUniforms.uTime.value = elapsed
-      terrainUniforms.uOffset.value.y = elapsed * 1.6
+      terrainUniforms.uOffset.value.y = elapsed * (1.6 + progress * 2.6)
       dirty = true
     }
     if (!dirty) return
@@ -272,6 +294,7 @@ function mount(host: HTMLElement): (() => void) | null {
     cancelAnimationFrame(frame)
     removeEventListener('resize', resize)
     removeEventListener('pointermove', onPointerMove)
+    removeEventListener('scroll', onScroll)
     document.removeEventListener('visibilitychange', onVisibility)
     reduced.removeEventListener('change', onReducedChange)
     renderer.dispose()
@@ -280,10 +303,11 @@ function mount(host: HTMLElement): (() => void) | null {
 }
 
 const hostEl = ref<HTMLElement | null>(null)
+const stickyEl = ref<HTMLElement | null>(null)
 let dispose: (() => void) | null = null
 
 onMounted(() => {
-  if (hostEl.value) dispose = mount(hostEl.value)
+  if (stickyEl.value) dispose = mount(stickyEl.value)
 })
 
 onBeforeUnmount(() => {

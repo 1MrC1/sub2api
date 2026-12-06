@@ -111,7 +111,7 @@
   <!-- Default Home Page (l.ml design) -->
   <div
     v-else
-    class="relative min-h-screen overflow-hidden bg-gray-50 text-gray-900 dark:bg-dark-950 dark:text-dark-100"
+    class="relative min-h-screen overflow-x-clip bg-gray-50 text-gray-900 dark:bg-dark-950 dark:text-dark-100"
   >
     <!-- Terrain backdrop (dark mode) -->
     <TerrainBackdrop class="hidden dark:block" />
