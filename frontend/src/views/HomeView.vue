@@ -121,7 +121,7 @@
     ></div>
     <!-- Scrim for hero legibility -->
     <div
-      class="pointer-events-none absolute inset-x-0 top-0 z-[1] hidden h-[70vh] bg-gradient-to-b from-dark-950/60 via-dark-950/10 to-transparent dark:block"
+      class="pointer-events-none absolute inset-x-0 top-0 z-[1] hidden h-[85vh] bg-gradient-to-b from-dark-950/80 via-dark-950/40 to-transparent dark:block"
     ></div>
 
     <!-- Header -->
@@ -226,7 +226,7 @@
 
       <!-- Marquee -->
       <div
-        class="relative overflow-hidden border-y border-gray-200/70 py-3 dark:border-dark-800/70"
+        class="relative overflow-hidden border-y border-gray-200/70 py-3 dark:border-dark-800/70 dark:bg-dark-950/70 dark:backdrop-blur-sm"
       >
         <div
           class="marquee-track font-mono text-xs uppercase tracking-[0.3em] text-gray-400 dark:text-dark-500"
@@ -243,7 +243,7 @@
         <p class="section-label">01 — WHAT {{ siteName.toUpperCase() }} DOES</p>
         <h2 class="section-title">The essentials, in one place.</h2>
         <div
-          class="mt-12 divide-y divide-gray-200 border-y border-gray-200 dark:divide-dark-800 dark:border-dark-800"
+          class="mt-12 divide-y divide-gray-200 border-y border-gray-200 dark:divide-dark-800 dark:border-dark-800 dark:bg-dark-950/70 dark:backdrop-blur-md"
         >
           <router-link
             v-for="row in rows"
@@ -332,7 +332,7 @@
       </section>
 
       <!-- CTA -->
-      <section class="mx-auto max-w-6xl px-6 py-28 text-center">
+      <section class="cta-copy mx-auto max-w-6xl px-6 py-28 text-center">
         <p class="section-label">THE NEXT THING STARTS HERE</p>
         <h2
           class="font-display text-3xl font-extrabold tracking-tight sm:text-5xl"
@@ -355,7 +355,7 @@
 
     <!-- Footer -->
     <footer
-      class="relative z-10 border-t border-gray-200/70 py-8 dark:border-dark-800/70"
+      class="relative z-10 border-t border-gray-200/70 py-8 dark:border-dark-800/70 dark:bg-dark-950/80 dark:backdrop-blur-sm"
     >
       <div
         class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 text-sm text-gray-400 dark:text-dark-500"
@@ -786,6 +786,29 @@ onMounted(() => {
     transform: none;
   }
 }
+/* l.ml landing: readability over the terrain */
+:global(.dark) .hero-copy h1 {
+  filter: drop-shadow(0 6px 26px rgba(11, 6, 5, 0.9));
+}
+:global(.dark) .hero-copy p {
+  text-shadow:
+    0 1px 14px rgba(11, 6, 5, 0.95),
+    0 0 4px rgba(11, 6, 5, 0.8);
+}
+:global(.dark) .section-title {
+  text-shadow: 0 2px 18px rgba(11, 6, 5, 0.85);
+}
+:global(.dark) .section-label {
+  text-shadow: 0 1px 10px rgba(11, 6, 5, 0.9);
+}
+:global(.dark) .cta-copy h2 {
+  filter: drop-shadow(0 6px 26px rgba(11, 6, 5, 0.9));
+}
+:global(.dark) main .card {
+  background-color: rgb(26 17 11 / 0.85);
+  backdrop-filter: blur(10px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-copy > * {
     animation: none;
