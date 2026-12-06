@@ -108,20 +108,16 @@
     </footer>
   </div>
 
-  <!-- Default Home Page (l.ml design) — always dark so the terrain shows -->
+  <!-- Default Home Page (l.ml design) — dark terrain hero, light content below -->
   <div
     v-else
-    class="dark relative min-h-screen overflow-x-clip bg-gray-50 text-gray-900 dark:bg-dark-950 dark:text-dark-100"
+    class="relative min-h-screen overflow-x-clip bg-gray-50 text-gray-900 dark:bg-dark-950 dark:text-dark-100"
   >
-    <!-- Terrain backdrop -->
+    <!-- Terrain backdrop (shows through the hero) -->
     <TerrainBackdrop />
-    <!-- Light-mode wash (unused: landing is always dark) -->
-    <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary-50 via-gray-50 to-primary-100/50 dark:hidden"
-    ></div>
     <!-- Scrim for hero legibility -->
     <div
-      class="pointer-events-none absolute inset-x-0 top-0 z-[1] hidden h-[85vh] bg-gradient-to-b from-dark-950/85 via-dark-950/55 to-transparent dark:block"
+      class="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[85vh] bg-gradient-to-b from-dark-950/85 via-dark-950/55 to-transparent"
     ></div>
 
     <!-- Header -->
@@ -183,7 +179,7 @@
     <main id="top" class="relative z-10">
       <!-- Hero -->
       <section
-        class="hero-copy mx-auto flex min-h-[76vh] max-w-6xl flex-col justify-center px-6 py-20"
+        class="hero-copy dark mx-auto flex min-h-[76vh] max-w-6xl flex-col justify-center px-6 py-20 text-dark-100"
       >
         <p
           class="mb-6 flex items-center gap-2.5 font-mono text-xs tracking-[0.24em] text-primary-600 dark:text-primary-400"
