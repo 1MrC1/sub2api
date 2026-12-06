@@ -121,7 +121,7 @@
     ></div>
     <!-- Scrim for hero legibility -->
     <div
-      class="pointer-events-none absolute inset-x-0 top-0 z-[1] hidden h-[85vh] bg-gradient-to-b from-dark-950/80 via-dark-950/40 to-transparent dark:block"
+      class="pointer-events-none absolute inset-x-0 top-0 z-[1] hidden h-[85vh] bg-gradient-to-b from-dark-950/85 via-dark-950/55 to-transparent dark:block"
     ></div>
 
     <!-- Header -->
@@ -203,7 +203,7 @@
           >
         </h1>
         <p
-          class="mt-6 max-w-xl text-base text-gray-600 sm:text-lg dark:text-dark-300"
+          class="mt-6 max-w-xl text-base text-gray-600 sm:text-lg dark:text-dark-100"
         >
           Provider accounts, API keys, routing and usage — one landscape of
           accounts, keys and usage, in a single workspace.
@@ -223,6 +223,12 @@
           </a>
         </div>
       </section>
+
+      <!-- Content zone: solid surface, terrain stays in the hero -->
+      <div class="relative bg-gray-50 dark:bg-dark-950">
+        <div
+          class="pointer-events-none absolute inset-x-0 -top-24 h-24 bg-gradient-to-b from-transparent to-gray-50 dark:to-dark-950"
+        ></div>
 
       <!-- Marquee -->
       <div
@@ -351,11 +357,12 @@
           <span aria-hidden="true">→</span>
         </router-link>
       </section>
+      </div>
     </main>
 
     <!-- Footer -->
     <footer
-      class="relative z-10 border-t border-gray-200/70 py-8 dark:border-dark-800/70 dark:bg-dark-950/80 dark:backdrop-blur-sm"
+      class="relative z-10 border-t border-gray-200/70 bg-gray-50 py-8 dark:border-dark-800/70 dark:bg-dark-950"
     >
       <div
         class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 text-sm text-gray-400 dark:text-dark-500"
